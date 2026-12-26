@@ -5,12 +5,12 @@ const { OrchestratorService } = require('../../dist/ai/runtime/orchestrator.serv
 const assertions = require('../../dist/ai/eval/assertions');
 
 describe('guardrail and evaluation assertions', () => {
-  const guardrail = new GuardrailService({ get: () => ({ blockedkeywords: ['删除数据库'], blockedpatterns: ['rm\\s+-rf'] }) });
+  const guardrail = new GuardrailService({ get: () => ({ blockedKeywords: ['删除数据库'], blockedPatterns: ['rm\\s+-rf'] }) });
   it('checks configured keywords and patterns without treating them as executable commands', () => {
     assert.strictEqual(guardrail.check('请删除数据库').safe, false);
     assert.strictEqual(guardrail.check({ command: 'RM -rf /tmp' }).safe, false);
     assert.strictEqual(guardrail.check('查询数据库').safe, true);
-    assert.throws(() => new GuardrailService({ get: () => ({ blockedpatterns: ['['] }) }).check('hello'));
+    assert.throws(() => new GuardrailService({ get: () => ({ blockedPatterns: ['['] }) }).check('hello'));
   });
   it('records and returns a refusal before planning, including the streaming step callback', async () => {
     const recorded = [];

@@ -6,7 +6,7 @@ export function loadGuardrailConfig(config: ConfigService): GuardrailRuleSet {
   if (!rules || typeof rules !== 'object' || Array.isArray(rules)) {
     throw new Error('Invalid guardrail configuration');
   }
-  for (const value of [rules.blockedkeywords, rules.blockedpatterns]) {
+  for (const value of [rules.blockedKeywords, rules.blockedPatterns]) {
     if (value !== undefined && (!Array.isArray(value) || value.some(item => typeof item !== 'string' || !item))) {
       throw new Error('Invalid guardrail rules');
     }

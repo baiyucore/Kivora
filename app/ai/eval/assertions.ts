@@ -1,4 +1,4 @@
-import type { RunResult, RunStep } from "../runtime/runtime.types";
+import type { RunResult, RunStep } from "../contracts";
 
 export interface AssertionSpec {
   stepsContain?: string[];

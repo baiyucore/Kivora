@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { TRACE_STORE } from '../store/store.interface';
 import type { TraceStore } from '../store/store.interface';
-import type { RunStep, RunResult } from '../runtime/runtime.types';
+import type { RunStep, RunResult } from '../contracts';
 import type { TraceRecord } from './trace.interface';
 
 @Injectable()

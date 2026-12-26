@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { randomUUID } from "crypto";
 import { ConfigService } from "../../config/config.service";
-import type { LlmMessage } from "../llm/llm.interface";
+import type { LlmMessage } from "../contracts";
 import { CheckpointService } from "./checkpoint.service";
 import { resolveMemoryMaxTurns } from "./internal/load-memory-config";
 

@@ -3,17 +3,16 @@ import { promises as fs } from "fs";
 import path from "path";
 import { createHash } from "crypto";
 import { ConfigService } from "../../config/config.service";
-import { EmbeddingGateway } from "../embedding/embedding.gateway";
 import { VECTOR_STORE } from "../store/store.interface";
 import type { VectorStore } from "../store/store.interface";
 import type { RetrievalSource } from "./rag.interface";
 import { loadRagConfig } from "./internal/load-rag-config";
+import { resolveEmbedder } from "./internal/load-embedding-config";
 import { chunk } from "./chunker";
 @Injectable()
 export class RetrieverService {
   constructor(
     private readonly config: ConfigService,
-    private readonly embeddingsGateway: EmbeddingGateway,
     @Inject(VECTOR_STORE) private readonly store: VectorStore,
   ) {}
   async ingestFromDirectory(
@@ -57,7 +56,7 @@ export class RetrieverService {
         }),
       );
     }
-    const vectors = await this.embeddingsGateway.embed(
+    const vectors = await resolveEmbedder(this.config).embed(
       parts.map((part) => part.content),
     );
     await this.store.upsert(
@@ -72,7 +71,7 @@ export class RetrieverService {
     const limit = topK ?? loadRagConfig(this.config).topK;
     if (!Number.isInteger(limit) || limit < 1)
       throw new Error("topK must be a positive integer");
-    const [vector] = await this.embeddingsGateway.embed([query]);
+    const [vector] = await resolveEmbedder(this.config).embed([query]);
     return (await this.store.query(vector, limit)).map(
       ({ id, content, source, score, metadata }) => ({
         id,

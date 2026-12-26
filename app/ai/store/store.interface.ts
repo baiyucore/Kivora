@@ -1,5 +1,5 @@
 import type { TraceRecord } from "../trace/trace.interface";
-import type { LlmMessage } from "../llm/llm.interface";
+import type { LlmMessage } from "../contracts";
 export interface StoreKey {
   namespace: string;
   key: string;

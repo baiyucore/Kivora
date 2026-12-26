@@ -1,6 +1,4 @@
 import { Injectable, Logger, OnModuleInit } from "@nestjs/common";
-import { ModuleRef } from "@nestjs/core";
-import { ServiceInvokeToolFactory } from "./builtin/service-invoke.tool";
 import { RetrieverService } from "../rag/retriever.service";
 import type { ToolDefinition } from "./tool.interface";
 
@@ -11,11 +9,9 @@ export class ToolRegistryService implements OnModuleInit {
   private readonly builtinTools: ToolDefinition[];
 
   constructor(
-    moduleRef: ModuleRef,
     private readonly retriever: RetrieverService,
   ) {
     this.builtinTools = [
-      ServiceInvokeToolFactory({ moduleRef }),
       {
         name: "retrieve",
         description:

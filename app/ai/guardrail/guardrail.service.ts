@@ -11,8 +11,8 @@ export class GuardrailService {
     const rules = loadGuardrailConfig(this.config);
     const value = typeof input === 'string' ? input : (JSON.stringify(input) ?? '');
     // Compile every pattern before checking so an invalid rule never silently bypasses protection.
-    const patterns = (rules.blockedpatterns ?? []).map(pattern => new RegExp(pattern, 'i'));
-    if ((rules.blockedkeywords ?? []).some(keyword => value.toLowerCase().includes(keyword.toLowerCase()))) {
+    const patterns = (rules.blockedPatterns ?? []).map(pattern => new RegExp(pattern, 'i'));
+    if ((rules.blockedKeywords ?? []).some(keyword => value.toLowerCase().includes(keyword.toLowerCase()))) {
       return { safe: false, reason: 'Input matched a blocked keyword' };
     }
     if (patterns.some(pattern => pattern.test(value))) {

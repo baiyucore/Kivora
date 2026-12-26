@@ -16,7 +16,9 @@
     "index.js",
     "app",
     "config",
-    "model"
+    "model",
+    "index.d.ts",
+    "nest.d.ts"
   ],
   "scripts": {
     "lint": "eslint --quiet --ext js,vue .",
@@ -25,7 +27,7 @@
     "build:watch": "nest build --watch",
     "prepublishOnly": "npm run build"
   },
-  "author": "哲玄",
+  "author": "baiyucore",
   "license": "ISC",
   "dependencies": {
     "@babel/runtime": "^7.28.3",

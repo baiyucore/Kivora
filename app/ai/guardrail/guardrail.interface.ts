@@ -12,8 +12,8 @@ export interface GuardrailProvider {
 }
 
 export interface GuardrailRuleSet {
-  blockedkeywords?: string[];
-  blockedpatterns?: string[];
+  blockedKeywords?: string[];
+  blockedPatterns?: string[];
 }
 export interface GuardrailCheckResult {
   safe: boolean;

@@ -1,6 +1,5 @@
 import { Annotation } from '@langchain/langgraph';
-import type { LlmMessage } from '../../llm/llm.interface';
-import type { PlanResult, RunStep } from '../../runtime/runtime.types';
+import type { LlmMessage, PlanResult, RunStep } from '../../contracts';
 
 export const AgentState = Annotation.Root({
   messages: Annotation<LlmMessage[]>,

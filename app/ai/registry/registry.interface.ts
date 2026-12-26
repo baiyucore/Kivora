@@ -1,7 +1,6 @@
 import type { AgentDefinition } from '../agent/agent.interface';
-import type { EmbeddingProvider } from '../embedding/embedding.interface';
+import type { EmbeddingProvider, LlmProvider } from '../contracts';
 import type { GuardrailProvider } from '../guardrail/guardrail.interface';
-import type { LlmProvider } from '../llm/llm.interface';
 import type { SkillDefinition } from '../skill/skill.interface';
 import type { StoreProvider } from '../store/store.interface';
 import type { ToolProvider } from '../tool/tool.interface';
